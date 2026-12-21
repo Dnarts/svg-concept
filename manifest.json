@@ -1,0 +1,9 @@
+{
+  "id": "svg-concept",
+  "name": "Draw SVG Concept",
+  "version": "1.6.1",
+  "minAppVersion": "1.11.4",
+  "description": "Illustrate the original selection with OpenAI or Gemini and insert a lossless WebP above the current cursor line.",
+  "author": "Dnarts",
+  "isDesktopOnly": false
+}
