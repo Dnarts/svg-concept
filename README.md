@@ -1,6 +1,10 @@
-# Draw SVG Concept 1.6.1
+# Draw SVG Concept 1.8.0
 
 Draw SVG Concept turns selected text into a square WebP illustration and inserts it above the cursor line. It supports OpenAI and Google Gemini on Obsidian 1.11.4 or later.
+
+## HTML selections
+
+Enable Vault HTML Browser 1.10.2 or later and Draw SVG Concept together to add a button beside Comment in the HTML selection toolbar. The HTML viewer owns the source edit. Draw SVG Concept reuses its active API settings, prompt, SVG checks, WebP encoder and sizes. The viewer embeds the resulting WebP inside the HTML file. The optional integration requires no additional account or API key.
 
 ## Installation and setup
 
@@ -13,7 +17,9 @@ Draw SVG Concept turns selected text into a square WebP illustration and inserts
 
 Choose Textbook illustration for recognizable scenes on dark pages, Editorial illustration for richer detail, or Color silhouette for a simple visual metaphor. Edit each prompt independently. Changes save automatically. Reset restores only the selected preset after confirmation. A blank field uses its built-in prompt.
 
-The provider receives your prompt and the selected text as a separate JSON field named selection. Keep secrets out of both. API charges may apply, even if insertion fails. Model labels show the requested reasoning level. Minimal and low can still use reasoning tokens.
+Each generation sends a new variation UUID, one of 15 creative strategies and a preferred viewpoint with your prompt and selection. For the same selection the plugin draws without replacement, even when you change presets or edit your prompt. The model can adapt these hints for clarity. Distinct drawings are not guaranteed.
+
+For the 32 most recent selections, the plugin keeps the latest validated SVG (up to 65,536 characters) in memory. Repeat requests send it as previous_svg to the currently selected provider to discourage visual repeats. The HTML viewer passes text only, so identical selections share history. Reloading the plugin clears it. Previously embedded WebPs contain no SVG source. Keep secrets out of both. API charges may apply, even if insertion fails. Model labels show the requested reasoning level. Minimal and low can still use reasoning tokens.
 
 ## Use
 
@@ -33,4 +39,4 @@ The source modules were split from the 1.6.1 JavaScript distribution. They share
 
 ## Network access
 
-This plugin requires an external API account and an internet connection. On generation it sends the selected text and active prompt to api.openai.com or generativelanguage.googleapis.com, authenticated with the selected provider's key. The plugin stores the secret name in settings. Custom prompts are saved in the vault. Avoid sending private content. See the [OpenAI privacy policy](https://openai.com/policies/privacy-policy/) and [Google privacy policy](https://policies.google.com/privacy).
+This plugin requires an external API account and an internet connection. On generation it sends the selected text, active prompt, variation fields and any previous SVG described above to api.openai.com or generativelanguage.googleapis.com, authenticated with the selected provider's key. The plugin stores the secret name in settings. Custom prompts are saved in the vault. Avoid sending private content. See the [OpenAI privacy policy](https://openai.com/policies/privacy-policy/) and [Google privacy policy](https://policies.google.com/privacy).

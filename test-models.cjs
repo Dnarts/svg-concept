@@ -15,6 +15,6 @@ const send=Function('Tr','t','r',s.slice(s.indexOf('async function send()'),s.in
  const req={provider,key:'test',model:'custom'};
  const calls=[];
  await send({requestUrl:t=>{calls.push(JSON.parse(t.body));return {status:400,json:{error:{param:'reasoning.effort',message:'thinking level not supported'}}}}},dn(req,'test'),req);
- assert.equal(calls.length,2);assert.equal(calls[1].reasoning?.effort??calls[1].generationConfig.thinkingConfig.thinkingLevel,provider==='openai'?'low':'LOW');
+ assert.equal(calls.length,2);assert.deepEqual(calls[0].input??calls[0].contents,calls[1].input??calls[1].contents);assert.equal(calls[1].reasoning?.effort??calls[1].generationConfig.thinkingConfig.thinkingLevel,provider==='openai'?'low':'LOW');
  }
 })()

@@ -17,3 +17,10 @@ for(const doc of ['first\nsecond','first\n\nsecond','- first\n- second','first\n
  assert.equal(state.field(rt),null);
  console.log('OK',JSON.stringify(doc))
 }
+
+for (const doc of ['---\nfirst: 1\n---\nbody','```js\nfirst\n```','    first','<div>first</div>']) {
+ const start=doc.indexOf('first');
+ const state=De.EditorState.create({doc,selection:{anchor:start,head:start+5},extensions:[rt]});
+ assert.throws(()=>ki({state}),/YAML|code and HTML/);
+}
+console.log("OK YAML, fenced code, indented code and HTML");
